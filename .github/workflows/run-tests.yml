@@ -27,30 +27,18 @@ jobs:
       with:
         path: e2e-tests
 
-    - name: Checkout Dart extension
+    - name: Checkout Dart and Flutter extensions
       uses: actions/checkout@v4
       with:
         repository: Dart-Code/Dart-Code
         path: Dart-Code
         submodules: 'recursive'
 
-    - name: Build Dart extension
+    - name: Build Dart and Flutter extensions
       run: |
         npm ci
         npm run vscode:prepublish
       working-directory: Dart-Code
-
-    - name: Checkout Flutter extension
-      uses: actions/checkout@v4
-      with:
-        repository: Dart-Code/Flutter
-        path: Flutter-Code
-
-    - name: Build Flutter extension
-      run: |
-        npm ci
-        npm run vscode:prepublish
-      working-directory: Flutter-Code
 
     - name: Checkout Flutter SDK
       run: git clone https://github.com/flutter/flutter
